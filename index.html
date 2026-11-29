@@ -1,581 +1,282 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>GRAS — кофейня на Толе би, 47А | Завтраки, кофе, ужины</title>
-  <meta name="description" content="GRAS — уютная кофейня на Толе би, 47А. Кофе с собой, завтраки с 08:00 до 12:00, роллы, том ям, паста, десерты, чай в чайниках, настольные игры. Ежедневно 08:00–00:00.">
-  <meta name="theme-color" content="#F6EFE6">
-  <meta property="og:title" content="GRAS — кофейня, где хочется задержаться">
-  <meta property="og:description" content="Кофе, завтраки, ужины и долгие разговоры. Толе би, 47А · ежедневно 08:00–00:00">
-  <meta property="og:image" content="/assets/img/hero-teaset.webp">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/assets/img/hero-teaset.webp">
-  <link rel="stylesheet" href="/styles.css?v=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRAS — кафе-ресторан в Кызылорде, Толе би 47А</title>
+<meta name="description" content="Кафе-ресторан GRAS: завтраки до 16:00, супы, паста, суши, гриль, кофе и чай. Каждый день с 08:00 до 00:00 на Толе би, 47А. Бронь столика через WhatsApp.">
+<meta name="theme-color" content="#f3ece1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GRAS — кафе-ресторан в Кызылорде">
+<meta property="og:description" content="Завтраки до 16:00, кухня и бар каждый день с 08:00 до 00:00. Толе би, 47А.">
+<meta property="og:image" content="/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=Prata&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/img/hero-teaset.webp" imagesrcset="/assets/img/hero-teaset-800.webp 800w, /assets/img/hero-teaset.webp 1500w" imagesizes="(max-width: 960px) 90vw, 40vw">
+<link rel="stylesheet" href="/vendor/lenis.css">
+<link rel="stylesheet" href="/css/style.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#main">К содержанию</a>
 
-<!-- Заставка -->
-<div class="preloader" id="preloader" aria-hidden="true">
-  <div class="preloader__logo">
-    <span>G</span><span>R</span><span>A</span><span>S</span>
-  </div>
-  <div class="preloader__line"><i></i></div>
-</div>
-
-<!-- Шапка -->
-<header class="header" id="header">
-  <div class="container header__inner">
-    <a href="#top" class="logo" aria-label="GRAS — на главную">
-      <span class="logo__mark">GRAS</span>
-      <span class="logo__sub">coffee</span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Основная навигация">
-      <a href="#about" class="nav__link">О нас</a>
-      <a href="#menu" class="nav__link">Меню</a>
-      <a href="#breakfast" class="nav__link">Завтраки</a>
-      <a href="#services" class="nav__link">Услуги</a>
-      <a href="#gallery" class="nav__link">Атмосфера</a>
-      <a href="#contacts" class="nav__link">Контакты</a>
-      <a href="#booking" class="btn btn--dark nav__cta" data-ripple>Забронировать</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="GRAS — на главную">GRAS</a>
+    <nav class="nav__links" aria-label="Разделы">
+      <a href="#story">История</a>
+      <a href="#menu">Кухня</a>
+      <a href="#bar">Бар</a>
+      <a href="#day">День</a>
+      <a href="#hall">Зал</a>
+      <a href="#visit">Контакты</a>
     </nav>
-    <div class="header__right">
-      <span class="status" id="status"><i></i><b>Открыто</b></span>
-      <a href="#booking" class="btn btn--dark btn--sm header__cta" data-ripple>Забронировать</a>
-      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span>
-      </button>
-    </div>
+    <a class="btn nav__cta" href="#visit" data-book>Забронировать</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet" aria-label="Открыть меню"><span></span><span></span></button>
   </div>
 </header>
 
-<main id="top">
-
-  <!-- Первый экран -->
-  <section class="hero">
-    <div class="container hero__grid">
-      <div class="hero__text">
-        <p class="eyebrow reveal-hero" style="--d:.1s">Кофейня · Толе би, 47А</p>
-        <h1 class="hero__title">
-          <span class="line"><span class="reveal-line" style="--d:.2s">Место, где</span></span>
-          <span class="line"><span class="reveal-line" style="--d:.32s">хочется <em>задержаться</em></span></span>
-        </h1>
-        <p class="hero__lead reveal-hero" style="--d:.55s">
-          Любимый кофе утром, неспешный завтрак, обед между делами и ужин, который перетекает в долгие разговоры. Добро пожаловать в GRAS.
-        </p>
-        <div class="hero__actions reveal-hero" style="--d:.7s">
-          <a href="#menu" class="btn btn--dark magnetic" data-ripple>
-            Смотреть меню
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a href="#booking" class="btn btn--ghost magnetic" data-ripple>Забронировать столик</a>
-        </div>
-        <ul class="hero__facts reveal-hero" style="--d:.85s">
-          <li><b>08:00–00:00</b><span>ежедневно</span></li>
-          <li><b>★ 4,8</b><span>810 оценок в 2ГИС</span></li>
-          <li><b>до 12:00</b><span>завтраки</span></li>
-        </ul>
-      </div>
-
-      <div class="hero__media">
-        <div class="hero__img-wrap reveal-hero" style="--d:.25s">
-          <img src="/assets/img/hero-teaset.webp" alt="Самовар, чайник и пирожное на столике в GRAS" class="hero__img" data-parallax="0.08" width="1500" height="2000">
-        </div>
-        <div class="hero__float hero__float--a reveal-hero" style="--d:.9s">
-          <img src="/assets/img/coffee-to-go.webp" alt="Кофе с собой в фирменном стакане GRAS" loading="eager">
-          <span>Кофе с собой</span>
-        </div>
-        <div class="hero__badge reveal-hero" style="--d:1s" aria-hidden="true">
-          <svg viewBox="0 0 120 120" class="hero__badge-ring">
-            <defs><path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-            <text><textPath href="#circle">GRAS СБЛИЖАЕТ · GRAS СБЛИЖАЕТ · </textPath></text>
-          </svg>
-          <svg viewBox="0 0 48 48" class="hero__badge-cup">
-            <path class="steam s1" d="M18 8c-2 3 2 5 0 8"/>
-            <path class="steam s2" d="M24 6c-2 3 2 5 0 8"/>
-            <path class="steam s3" d="M30 8c-2 3 2 5 0 8"/>
-            <path d="M10 20h26v8a11 11 0 0 1-11 11h-4A11 11 0 0 1 10 28z"/>
-            <path d="M36 23h3a4 4 0 0 1 0 8h-4"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-    <a href="#about" class="scroll-hint" aria-label="Прокрутить вниз"><span></span></a>
-  </section>
-
-  <!-- Бегущая строка -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Кофе с собой</span><i>✦</i><span>Завтраки до 12:00</span><i>✦</i><span>Роллы</span><i>✦</i><span>Том ям</span><i>✦</i><span>Паста</span><i>✦</i><span>Десерты</span><i>✦</i><span>Чай в чайниках</span><i>✦</i><span>Настольные игры</span><i>✦</i>
-      <span>Кофе с собой</span><i>✦</i><span>Завтраки до 12:00</span><i>✦</i><span>Роллы</span><i>✦</i><span>Том ям</span><i>✦</i><span>Паста</span><i>✦</i><span>Десерты</span><i>✦</i><span>Чай в чайниках</span><i>✦</i><span>Настольные игры</span><i>✦</i>
-    </div>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <nav aria-label="Разделы">
+    <a href="#story">История</a>
+    <a href="#menu">Кухня</a>
+    <a href="/menu.html">Всё меню</a>
+    <a href="#bar">Бар</a>
+    <a href="#day">День в GRAS</a>
+    <a href="#visit">Контакты</a>
+  </nav>
+  <div class="sheet__foot">
+    <span>Толе би, 47А, Кызылорда</span>
+    <span>Каждый день 08:00–00:00</span>
+    <a class="btn" href="#visit" data-book>Забронировать столик</a>
   </div>
+</div>
 
-  <!-- О нас -->
-  <section class="section about" id="about">
-    <div class="container about__grid">
-      <div class="about__media">
-        <figure class="about__img about__img--main reveal" data-tilt>
-          <img src="/assets/img/interior-window.webp" alt="Кресла у окна с занавесками в GRAS" loading="lazy" data-parallax="0.05">
-        </figure>
-        <figure class="about__img about__img--small reveal" style="--d:.15s" data-tilt>
-          <img src="/assets/img/tea-pie.webp" alt="Чай в армуду и кусочек торта" loading="lazy">
-        </figure>
-      </div>
-      <div class="about__text">
-        <p class="eyebrow reveal">О нас</p>
-        <h2 class="h2 reveal">С кем бы вы ни пришли — у нас найдётся <em>уютный столик</em></h2>
-        <p class="reveal">Для свидания, которое хочется продлить. Для встречи с друзьями, когда давно не виделись. Для обеда с коллегами и новых идей. Для пары часов работы за чашкой кофе. Для вечера с родными, когда все наконец собрались вместе.</p>
-        <p class="reveal">Мы создали эту атмосферу, чтобы вам было комфортно и хотелось задержаться.</p>
-        <div class="stats">
-          <div class="stat reveal"><b data-count="4.8" data-decimals="1">0</b><span>рейтинг в 2ГИС</span></div>
-          <div class="stat reveal" style="--d:.1s"><b data-count="810">0</b><span>оценок гостей</span></div>
-          <div class="stat reveal" style="--d:.2s"><b data-count="16">0</b><span>часов в день открыты</span></div>
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="hero__hello" data-hero="fade"><b>Gras-қа қош келдіңіз!</b> &nbsp;Добро пожаловать в GRAS.</p>
+        <h1 class="display h-xl" id="hero-h" data-split="hero">Кафе‑ресторан <span class="accent">на Толе&nbsp;би</span></h1>
+        <p class="lead" data-hero="fade">Завтраки до 16:00, супы, паста, суши и гриль, кофе и турецкий чай. Каждый день с утра до полуночи в Кызылорде.</p>
+        <div class="hero__actions" data-hero="fade">
+          <a class="btn" href="#visit" data-book>Забронировать столик <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost" href="/menu.html">Смотреть меню</a>
         </div>
-        <div class="day reveal">
-          <div class="day__item"><span>Утром</span>любимый кофе и завтрак без спешки</div>
-          <div class="day__item"><span>Днём</span>обед между делами</div>
-          <div class="day__item"><span>Вечером</span>ужин с теми, с кем всегда есть о чём поговорить</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Меню -->
-  <section class="section menu" id="menu">
-    <div class="container">
-      <div class="section__head">
-        <div>
-          <p class="eyebrow reveal">Меню</p>
-          <h2 class="h2 reveal">Что попробовать <em>в GRAS</em></h2>
-        </div>
-        <p class="section__note reveal">Блюда из нашего Instagram и меню кофейни. Цены в тенге, обслуживание 15%. Актуальное меню и цены уточняйте у официанта или в WhatsApp.</p>
-      </div>
-
-      <div class="tabs reveal" role="tablist" aria-label="Разделы меню">
-        <button class="tab is-active" role="tab" aria-selected="true" data-tab="breakfast">Завтраки</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="kitchen">Кухня</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="drinks">Напитки</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="desserts">Десерты</button>
-        <span class="tabs__pill" aria-hidden="true"></span>
-      </div>
-
-      <div class="menu__panels">
-        <!-- Завтраки -->
-        <div class="menu__panel is-active" data-panel="breakfast" role="tabpanel">
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/turkish-breakfast.webp" alt="Большой турецкий завтрак" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Большой турецкий завтрак</h3><span class="price">5 200 ₸</span></div>
-              <p>Пуф лаваш, финики, шакшука с суджуком, два вида салата, мутабаль, мёд, хумус с нутом. На 2–3 человек.</p>
-              <span class="tag">Хит</span>
-            </div>
-          </article>
-          <article class="dish dish--plain" data-dish>
-            <div class="dish__img dish__img--plain" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 34c-4-10 6-20 16-17 6-6 18-3 19 6 8 3 8 15-1 18-4 8-16 9-22 3-9 2-16-3-12-10z"/><circle cx="32" cy="32" r="7"/><path d="M29 30a3 3 0 0 1 3-2"/></svg></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Большой американский завтрак</h3><span class="price">6 300 ₸</span></div>
-              <p>Тыквенный хумус, белая фасоль, дзадзыки, мутабаль, два вида салата, яичница с сосиской, пряное масло, пита.</p>
-            </div>
-          </article>
-          <article class="dish dish--plain" data-dish>
-            <div class="dish__img dish__img--plain" aria-hidden="true"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="44" rx="20" ry="6"/><path d="M14 38c0 3 8 6 18 6s18-3 18-6"/><ellipse cx="32" cy="32" rx="17" ry="5"/><path d="M15 32v5M49 32v5"/><ellipse cx="32" cy="22" rx="14" ry="4.5"/><path d="M18 22v5M46 22v5"/><path d="M28 14c2-3 6-3 8 0"/></svg></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Сырники из топлёного творога</h3><span class="price">2 500 ₸</span></div>
-              <p>Сладкий завтрак: нежные сырники из топлёного творога.</p>
-            </div>
-          </article>
-          <article class="dish dish--plain" data-dish>
-            <div class="dish__img dish__img--plain" aria-hidden="true"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="20" ry="6"/><ellipse cx="32" cy="32" rx="16" ry="5"/><path d="M16 32v6M48 32v6"/><circle cx="27" cy="23" r="4"/><circle cx="35" cy="21" r="4"/><circle cx="31" cy="15" r="3.5"/><path d="M33 12l3-3"/></svg></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Сырники с ягодами</h3><span class="price">2 100 ₸</span></div>
-              <p>Сладкий завтрак с ягодами — идеально к чаю или капучино.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Кухня -->
-        <div class="menu__panel" data-panel="kitchen" role="tabpanel" hidden>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/rolls-salmon.webp" alt="Роллы с лососем и сливочным сыром" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Роллы с лососем и сливочным сыром</h3></div>
-              <p>Классика к ужину: лосось, сливочный сыр и икра тобико.</p>
-              <span class="tag">Хит</span>
-            </div>
-          </article>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/rolls-crispy.webp" alt="Хрустящие роллы под соусом" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Хрустящие роллы под соусом</h3></div>
-              <p>Тёплые хрустящие роллы с соусом унаги. Берите обе порции — чтобы попробовать всё.</p>
-            </div>
-          </article>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/tomyam.webp" alt="Том ям" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Том ям</h3></div>
-              <p>Горячий бульон с лёгкой кислинкой и остротой, которая согревает с первой ложки.</p>
-              <span class="tag tag--hot">Острое</span>
-            </div>
-          </article>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/dinner-table.webp" alt="Паста в сливочном соусе и роллы" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Паста в сливочном соусе</h3></div>
-              <p>Сливочный соус и сочные черри. Отлично с холодным напитком к обеду.</p>
-            </div>
-          </article>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/salad.webp" alt="Салат со свежими овощами" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Салаты</h3></div>
-              <p>Свежие салаты со сезонными овощами и зеленью.</p>
-            </div>
-          </article>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/steak.webp" alt="Горячее на гриле" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Горячее и гриль</h3></div>
-              <p>Стейки, блюда на гриле, вок, рамен, бургеры, кесадилья, боулы и супы.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Напитки -->
-        <div class="menu__panel" data-panel="drinks" role="tabpanel" hidden>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/coffee-to-go-2.webp" alt="Кофе с собой" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Кофе с собой</h3></div>
-              <p>Пара минут у стойки, тёплый стакан в руках — и можно дальше по делам.</p>
-              <span class="tag">С собой</span>
-            </div>
-          </article>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/tea-lemon.webp" alt="Чай с яблоком, лимоном и мятой" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Чай с яблоком, лимоном и мятой</h3></div>
-              <p>Чайник к завтраку или вечерняя чашка чая у окна.</p>
-            </div>
-          </article>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/hero-teaset.webp" alt="Чай из самовара" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Чай из самовара</h3></div>
-              <p>«Тағы бір кесе шай ішеміз бе?» — для долгих разговоров с близкими.</p>
-            </div>
-          </article>
-          <article class="dish dish--plain" data-dish>
-            <div class="dish__img dish__img--plain" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 28h30v8a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14z"/><path d="M44 31h4a5 5 0 0 1 0 10h-5"/><path d="M10 54h40"/><path class="steam" d="M24 12c-3 4 3 6 0 10"/><path class="steam s2" d="M32 10c-3 4 3 6 0 10"/></svg></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Холодные напитки</h3></div>
-              <p>Лимонады, айс-кофе, бамбл-кофе, матча, смузи и молочные коктейли.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Десерты -->
-        <div class="menu__panel" data-panel="desserts" role="tabpanel" hidden>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/dessert.webp" alt="Десерт, политый горячим шоколадом" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Десерт с горячим шоколадом</h3></div>
-              <p>Планы были на один кофе, но к нему так и просится десерт — особенно когда его щедро поливают шоколадом.</p>
-              <span class="tag">Хит</span>
-            </div>
-          </article>
-          <article class="dish" data-dish>
-            <div class="dish__img"><img src="/assets/img/tea-pie.webp" alt="Торт к чаю" loading="lazy"></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Торт к чаю</h3></div>
-              <p>Кусочек нежного торта и горячий чай — маленький повод остаться ещё ненадолго.</p>
-            </div>
-          </article>
-          <article class="dish dish--plain" data-dish>
-            <div class="dish__img dish__img--plain" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M18 16h28l-4 38H22z"/><path d="M19.5 28h25"/><path d="M38 8l-4 22"/><rect x="25" y="34" width="7" height="7" rx="1.5"/><rect x="33" y="40" width="6" height="6" rx="1.5"/><circle cx="46" cy="16" r="5"/></svg></div>
-            <div class="dish__body">
-              <div class="dish__top"><h3>Горячий шоколад и какао</h3></div>
-              <p>Тёплый напиток для холодного вечера — в зале или с собой.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="menu__more reveal">
-        <a href="https://www.instagram.com/gras.cafeteria/" target="_blank" rel="noopener" class="btn btn--ghost" data-ripple>Полное меню в Instagram</a>
-        <a href="https://wa.me/77070504747?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BF%D0%BE%20%D0%BC%D0%B5%D0%BD%D1%8E" target="_blank" rel="noopener" class="btn btn--dark" data-ripple>Спросить о меню в WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Завтраки -->
-  <section class="section breakfast" id="breakfast">
-    <div class="container breakfast__grid">
-      <div class="breakfast__text">
-        <p class="eyebrow eyebrow--light reveal">Каждый день · 08:00–12:00</p>
-        <h2 class="h2 reveal">Завтраки на <em>весь стол</em></h2>
-        <p class="reveal">Глазунья с зеленью, свежие овощи, сыр, оливки и круассаны. Всё на общий стол, чтобы попробовать понемногу и позавтракать вместе.</p>
-        <ul class="breakfast__list reveal">
-          <li><span>Большой турецкий завтрак</span><i></i><b>5 200 ₸</b></li>
-          <li><span>Большой американский завтрак</span><i></i><b>6 300 ₸</b></li>
-          <li><span>Сырники из топлёного творога</span><i></i><b>2 500 ₸</b></li>
-          <li><span>Сырники с ягодами</span><i></i><b>2 100 ₸</b></li>
+        <ul class="hero__facts" data-hero="fade">
+          <li><b>08:00–00:00</b><span>каждый день</span></li>
+          <li><b>до 16:00</b><span>завтраки</span></li>
+          <li><b>est. 2024</b><span>Толе би, 47А</span></li>
         </ul>
-        <a href="#booking" class="btn btn--light magnetic reveal" data-ripple data-prefill="Хочу забронировать столик на завтрак">Забронировать завтрак</a>
       </div>
-      <div class="breakfast__media">
-        <figure class="breakfast__img reveal" data-tilt>
-          <img src="/assets/img/turkish-breakfast.webp" alt="Турецкий завтрак на общий стол" loading="lazy" data-parallax="0.06">
-        </figure>
-        <div class="breakfast__clock reveal" style="--d:.2s" aria-hidden="true">
-          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><line class="h" x1="50" y1="50" x2="50" y2="28"/><line class="m" x1="50" y1="50" x2="70" y2="50"/></svg>
-          <span>до 12:00</span>
+      <div class="hero__media">
+        <div class="arch" data-hero="arch">
+          <img src="/assets/img/hero-teaset.webp" srcset="/assets/img/hero-teaset-800.webp 800w, /assets/img/hero-teaset.webp 1500w" sizes="(max-width: 960px) 90vw, 40vw" width="1500" height="2000" alt="Турецкий чай в двухъярусном чайнике, армуду и пирожное на столике GRAS" fetchpriority="high">
+          <span class="hero__note">Турецкий чай · 1 л — 2 990 ₸</span>
         </div>
+        <div class="coin" data-hero="coin"><img src="/assets/img/coffee-to-go-2.webp" width="1080" height="608" alt="Кофе с собой в красном стакане GRAS"></div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><i></i>листайте</div>
+  </section>
+
+  <!-- STORY -->
+  <section class="sec paper sheet-sec" id="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <p class="eyebrow">История</p>
+      <div class="story__grid">
+        <h2 class="display story__quote" id="story-h" data-words>С 2024 года мы на Толе би, и с кем бы вы ни пришли, у нас найдётся уютный столик.</h2>
+        <div class="story__side">
+          <p>Для свидания, которое хочется продлить. Для встречи с друзьями, когда давно не виделись. Для обеда с коллегами и для вечера с родными, когда все наконец собрались вместе.</p>
+          <p class="muted">Утром — кофе и завтрак без спешки, днём — обед между делами, вечером — ужин и долгие разговоры. GRAS сближает.</p>
+          <span class="stamp" aria-hidden="true"><span>est.<b>2024</b>Кызылорда</span></span>
+        </div>
+      </div>
+      <div class="strip">
+        <figure class="frame frame--45" data-speed="-6" style="margin:0"><img src="/assets/img/entrance.webp" width="1080" height="1920" loading="lazy" alt="Вход в GRAS, увитый зеленью и цветами"></figure>
+        <figure class="frame frame--34" data-speed="8" style="margin:0"><img src="/assets/img/interior-window.webp" width="1080" height="851" loading="lazy" alt="Кресла и красный столик у окна"></figure>
+        <figure class="frame frame--11" data-speed="-3" style="margin:0"><img src="/assets/img/terrace.webp" width="1080" height="1766" loading="lazy" alt="Кованый столик и цветы у окна"></figure>
+        <figure class="frame frame--23" data-speed="10" style="margin:0"><img src="/assets/img/interior-corner.webp" width="1080" height="1920" loading="lazy" alt="Уютный уголок зала с макраме"></figure>
       </div>
     </div>
   </section>
 
-  <!-- Услуги -->
-  <section class="section services" id="services">
-    <div class="container">
-      <div class="section__head">
+  <!-- KITCHEN MENU -->
+  <section class="sec olive sheet-sec" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <div class="sec__head">
         <div>
-          <p class="eyebrow reveal">Услуги</p>
-          <h2 class="h2 reveal">Больше, чем <em>чашка кофе</em></h2>
+          <p class="eyebrow">Кухня</p>
+          <h2 class="display h-lg" id="menu-h" data-split>Меню на весь день</h2>
         </div>
-        <p class="section__note reveal">Нажмите на карточку, чтобы узнать подробности.</p>
+        <p class="lead muted">От яйца-пятиминутки до рибая и куырдака из конины. Наведите на блюдо с точкой, чтобы увидеть его фото.</p>
       </div>
-      <div class="services__grid">
-        <button class="service reveal" data-modal="booking-info" data-tilt>
-          <span class="service__icon"><svg viewBox="0 0 24 24"><path d="M4 10h16M6 10v9M18 10v9M3 6h18"/><path d="M9 14h6"/></svg></span>
-          <h3>Бронь столиков</h3>
-          <p>Столик у окна, диваны или кресла — забронируем заранее.</p>
-          <span class="service__more">Подробнее <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </button>
-        <button class="service reveal" style="--d:.06s" data-modal="delivery" data-tilt>
-          <span class="service__icon"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
-          <h3>Доставка</h3>
-          <p>Любимые блюда и напитки GRAS — к вам домой или в офис.</p>
-          <span class="service__more">Подробнее <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </button>
-        <button class="service reveal" style="--d:.12s" data-modal="banquet" data-tilt>
-          <span class="service__icon"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16a6 6 0 0 1 12 0M12 7v3M3 19h18"/></svg></span>
-          <h3>Банкетные блюда</h3>
-          <p>Праздник, день рождения или семейный вечер — соберём стол.</p>
-          <span class="service__more">Подробнее <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </button>
-        <button class="service reveal" data-modal="togo" data-tilt>
-          <span class="service__icon"><svg viewBox="0 0 24 24"><path d="M7 7h10l-1 13H8z"/><path d="M6 4h12v3H6z"/></svg></span>
-          <h3>Кофе с собой</h3>
-          <p>Маленький ритуал хорошего дня — приготовим за пару минут.</p>
-          <span class="service__more">Подробнее <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </button>
-        <button class="service reveal" style="--d:.06s" data-modal="games" data-tilt>
-          <span class="service__icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg></span>
-          <h3>Игры и раскраски</h3>
-          <p>Настольные игры, карандаши и партия в «Мафию» с друзьями.</p>
-          <span class="service__more">Подробнее <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </button>
-        <button class="service reveal" style="--d:.12s" data-modal="work" data-tilt>
-          <span class="service__icon"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="10" rx="1.5"/><path d="M2 19h20"/></svg></span>
-          <h3>Можно с ноутбуком</h3>
-          <p>Бесплатный Wi-Fi и тихие уголки для пары часов работы.</p>
-          <span class="service__more">Подробнее <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Галерея -->
-  <section class="section gallery" id="gallery">
-    <div class="container">
-      <div class="section__head">
-        <div>
-          <p class="eyebrow reveal">Атмосфера</p>
-          <h2 class="h2 reveal">Загляните <em>к нам</em></h2>
-        </div>
-        <a href="https://www.instagram.com/gras.cafeteria/" target="_blank" rel="noopener" class="link-arrow reveal">@gras.cafeteria <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      </div>
-      <div class="gallery__grid">
-        <button class="g-item g-item--tall reveal" data-lightbox="0"><img src="/assets/img/facade.webp" alt="Фасад кофейни GRAS coffee" loading="lazy"></button>
-        <button class="g-item reveal" style="--d:.05s" data-lightbox="1"><img src="/assets/img/interior-sofa.webp" alt="Диваны и столики в зале" loading="lazy"></button>
-        <button class="g-item reveal" style="--d:.1s" data-lightbox="2"><img src="/assets/img/tea-window.webp" alt="Чай у окна" loading="lazy"></button>
-        <button class="g-item g-item--tall reveal" data-lightbox="3"><img src="/assets/img/entrance.webp" alt="Вход в GRAS, увитый зеленью" loading="lazy"></button>
-        <button class="g-item reveal" style="--d:.05s" data-lightbox="4"><img src="/assets/img/games.webp" alt="Раскраски и настольные игры" loading="lazy"></button>
-        <button class="g-item reveal" style="--d:.1s" data-lightbox="5"><img src="/assets/img/terrace.webp" alt="Столик у окна с цветами" loading="lazy"></button>
-        <button class="g-item reveal" data-lightbox="6"><img src="/assets/img/interior-light.webp" alt="Солнечный свет в зале" loading="lazy"></button>
-        <button class="g-item reveal" style="--d:.05s" data-lightbox="7"><img src="/assets/img/hummus-plate.webp" alt="Горячее блюдо" loading="lazy"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Бронь -->
-  <section class="section booking" id="booking">
-    <div class="container booking__grid">
-      <div class="booking__text">
-        <p class="eyebrow reveal">Бронирование</p>
-        <h2 class="h2 reveal">Встретимся <em>в GRAS?</em></h2>
-        <p class="reveal">Заполните форму — мы откроем WhatsApp с готовым сообщением. Администратор подтвердит бронь в ответном сообщении.</p>
-        <div class="booking__contacts reveal">
-          <a href="tel:+77070504747" class="contact-chip" data-ripple>
-            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-            +7 707 050 47 47
-          </a>
-          <a href="https://wa.me/77070504747" target="_blank" rel="noopener" class="contact-chip" data-ripple>
-            <svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
-            WhatsApp
-          </a>
-        </div>
-      </div>
-      <form class="form reveal" id="bookingForm" novalidate>
-        <div class="form__row">
-          <label class="field">
-            <input type="text" name="name" required placeholder=" " autocomplete="name">
-            <span>Ваше имя</span>
-          </label>
-          <label class="field">
-            <input type="tel" name="phone" required placeholder=" " autocomplete="tel" inputmode="tel">
-            <span>Телефон</span>
-          </label>
-        </div>
-        <div class="form__row">
-          <label class="field">
-            <input type="date" name="date" required placeholder=" ">
-            <span>Дата</span>
-          </label>
-          <label class="field">
-            <input type="time" name="time" required placeholder=" " min="08:00" max="23:30">
-            <span>Время</span>
-          </label>
-        </div>
-        <div class="field field--static">
-          <span class="field__label">Количество гостей</span>
-          <div class="counter">
-            <button type="button" class="counter__btn" data-step="-1" aria-label="Меньше гостей">−</button>
-            <output name="guests" id="guests">2</output>
-            <button type="button" class="counter__btn" data-step="1" aria-label="Больше гостей">+</button>
+      <ul class="cats" role="tablist" aria-label="Разделы кухни" id="cats"></ul>
+      <div class="kmenu">
+        <div class="kmenu__aside">
+          <div>
+            <h3 class="display kmenu__title" id="kmenu-title">Завтраки</h3>
+            <p class="kmenu__note" id="kmenu-note"></p>
           </div>
+          <div class="kmenu__pic" id="kmenu-pic" aria-hidden="true"></div>
         </div>
-        <div class="chips" role="group" aria-label="Повод">
-          <button type="button" class="chip" data-chip>Свидание</button>
-          <button type="button" class="chip" data-chip>Друзья</button>
-          <button type="button" class="chip" data-chip>Семья</button>
-          <button type="button" class="chip" data-chip>Работа</button>
-          <button type="button" class="chip" data-chip>Праздник</button>
-        </div>
-        <label class="field">
-          <textarea name="comment" rows="3" placeholder=" "></textarea>
-          <span>Пожелания (необязательно)</span>
-        </label>
-        <button type="submit" class="btn btn--dark btn--wide" data-ripple>
-          Отправить в WhatsApp
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-        <p class="form__hint" id="formHint" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- Контакты и карта -->
-  <section class="section contacts" id="contacts">
-    <div class="container contacts__grid">
-      <div class="contacts__card reveal">
-        <p class="eyebrow">Контакты</p>
-        <h2 class="h2">Как нас <em>найти</em></h2>
-        <ul class="contacts__list">
-          <li>
-            <span class="contacts__icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-            <div><b>Улица Толе би, 47А</b><span>Кызылорда · рядом с БЦ «Бастау»</span></div>
-          </li>
-          <li>
-            <span class="contacts__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <div><b>Ежедневно 08:00–00:00</b><span>Завтраки с 08:00 до 12:00</span></div>
-          </li>
-          <li>
-            <span class="contacts__icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-            <div><a href="tel:+77070504747"><b>+7 707 050 47 47</b></a><span>Звонки и WhatsApp</span></div>
-          </li>
-          <li>
-            <span class="contacts__icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".8"/></svg></span>
-            <div><a href="https://www.instagram.com/gras.cafeteria/" target="_blank" rel="noopener"><b>@gras.cafeteria</b></a><span>Новости, меню и акции</span></div>
-          </li>
-        </ul>
-        <p class="contacts__pay">Оплата картой · наличными · по QR-коду</p>
-        <div class="contacts__actions">
-          <a href="https://2gis.kz/kyzylorda/directions/points/%7C65.503172%2C44.835265%3B70000001091772694" target="_blank" rel="noopener" class="btn btn--dark" data-ripple>Построить маршрут</a>
-          <a href="https://2gis.kz/kyzylorda/firm/70000001091772694" target="_blank" rel="noopener" class="btn btn--ghost" data-ripple>Открыть в 2ГИС</a>
-        </div>
-      </div>
-      <div class="map reveal" style="--d:.1s">
-        <div class="map__frame" id="map">
-          <div class="map__placeholder">
-            <span class="map__pin"></span>
-            <p>Загружаем карту 2ГИС…</p>
+        <div>
+          <ul class="rows" id="kmenu-rows" role="tabpanel" aria-labelledby="kmenu-title"></ul>
+          <div class="kmenu__more">
+            <span id="kmenu-count">Цены в тенге, обслуживание 15%.</span>
+            <a class="btn" href="/menu.html">Всё меню кухни <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- BAR -->
+  <section class="sec dark sheet-sec" id="bar" aria-labelledby="bar-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <div>
+          <p class="eyebrow">Бар</p>
+          <h2 class="display h-lg" id="bar-h" data-split>Кофе, матча и чай в чайниках</h2>
+        </div>
+        <p class="lead muted">Кофе можно сделать со льдом и на альтернативном молоке. Напитки с молоком подаём при 50–60 °C — если любите горячее, скажите бариста.</p>
+      </div>
+      <div class="bar__grid">
+        <div class="bar__media">
+          <div class="frame"><img src="/assets/img/tea-lemon.webp" width="1080" height="1690" loading="lazy" alt="Чай с яблоком, лимоном и мятой в стеклянном чайнике" data-speed-inner></div>
+          <p class="bar__tea">«Тағы бір кесе шай ішеміз бе?»<small>Тары чай, иримшик чай и турецкий чай на компанию — до двух литров.</small></p>
+        </div>
+        <div class="bar__cols" id="bar-cols"></div>
+      </div>
+      <p style="margin:56px 0 0"><a class="link" href="/menu.html#bar">Всё меню бара: раф, лимонады, смузи, фреши <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- DAY TIMELINE -->
+  <section class="sec cream sheet-sec day" id="day" aria-labelledby="day-h">
+    <div class="wrap sec__head day__head">
+      <div>
+        <p class="eyebrow">Один день в GRAS</p>
+        <h2 class="display h-lg" id="day-h" data-split>С восьми утра до полуночи</h2>
+      </div>
+      <p class="lead muted">Завтракать можно до 16:00, обедать — когда удобно, а вечером остаться на чай и партию в «Мафию».</p>
+    </div>
+    <div class="day__line" aria-hidden="true"><i id="day-progress"></i></div>
+    <div class="day__scroller">
+      <ol class="day__track" id="day-track" style="list-style:none;margin:0">
+        <li class="stop"><span class="stop__time">08:00</span><div class="frame frame--11"><img src="/assets/img/coffee-to-go-2.webp" width="1080" height="608" loading="lazy" alt="Кофе с собой в красном стакане"></div><h3>Открываемся</h3><p>Первый кофе с собой — пара минут у стойки, и можно дальше по делам.</p></li>
+        <li class="stop"><span class="stop__time">09:30</span><div class="frame frame--11"><img src="/assets/img/turkish-breakfast-45-560.webp" width="560" height="700" loading="lazy" alt="Турецкий завтрак на общий стол"></div><h3>Завтрак на весь стол</h3><p>Турецкий завтрак на 2–3 гостей, шакшука с суджуком, сырники.</p></li>
+        <li class="stop"><span class="stop__time">13:00</span><div class="frame frame--11"><img src="/assets/img/tomyam.webp" width="1080" height="1920" loading="lazy" alt="Том-ям с морепродуктами"></div><h3>Обед</h3><p>Том-ям с морепродуктами, шурпа из конины, домашняя лапша.</p></li>
+        <li class="stop"><span class="stop__time">15:30</span><div class="frame frame--11"><img src="/assets/img/tea-window-34-700.webp" width="700" height="934" loading="lazy" alt="Завтрак за столиком у окна"></div><h3>Ещё успеваете на завтрак</h3><p>Завтраки подаём до 16:00 — яйцо-пятиминутка с лососем ждёт.</p></li>
+        <li class="stop"><span class="stop__time">17:00</span><div class="frame frame--11"><img src="/assets/img/tea-pie.webp" width="1200" height="1600" loading="lazy" alt="Чай в армуду и кусок торта"></div><h3>Чай и сладкое</h3><p>Чайник иримшик чая, раф медовик с малиной или сырники с мороженым.</p></li>
+        <li class="stop"><span class="stop__time">19:30</span><div class="frame frame--11"><img src="/assets/img/rolls-crispy.webp" width="1200" height="1600" loading="lazy" alt="Хрустящие роллы под соусом"></div><h3>Ужин</h3><p>Роллы, паста, стейки с гриля — заказывайте на весь стол.</p></li>
+        <li class="stop"><span class="stop__time">21:00</span><div class="frame frame--11"><img src="/assets/img/games.webp" width="1100" height="1375" loading="lazy" alt="Настольные игры и раскраски"></div><h3>Игры и «Мафия»</h3><p>Настольные игры, карандаши и раскраски — их можно взять у нас.</p></li>
+        <li class="stop"><span class="stop__time">00:00</span><div class="frame frame--11"><img src="/assets/img/facade-45-700.webp" width="700" height="875" loading="lazy" alt="Фасад GRAS coffee с зеленью над входом"></div><h3>До завтра</h3><p>Закрываемся в полночь, открываемся снова в восемь.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- HALL -->
+  <section class="sec paper sheet-sec" id="hall" aria-labelledby="hall-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <div>
+          <p class="eyebrow">Зал и кухня</p>
+          <h2 class="display h-lg" id="hall-h" data-split>Диваны, окна и полные тарелки</h2>
+        </div>
+        <p class="lead muted">Нажмите на фото, чтобы рассмотреть его. Больше снимков — в нашем <a class="link" href="https://www.instagram.com/gras.cafeteria/" target="_blank" rel="noopener">Instagram</a>.</p>
+      </div>
+      <div class="hall__grid" id="hall-grid">
+        <button class="frame g1" data-lb><img src="/assets/img/interior-sofa.webp" width="1080" height="769" loading="lazy" alt="Диван с подушками и мраморный столик"></button>
+        <button class="frame g2" data-lb><img src="/assets/img/dessert.webp" width="950" height="845" loading="lazy" alt="Десерт под горячим шоколадом"></button>
+        <button class="frame g3" data-lb><img src="/assets/img/coffee-to-go.webp" width="1080" height="608" loading="lazy" alt="Кофе в красном фирменном стакане GRAS"></button>
+        <button class="frame g4" data-lb><img src="/assets/img/interior-light.webp" width="1080" height="1920" loading="lazy" alt="Солнечный свет на креслах у окна"></button>
+        <button class="frame g5" data-lb><img src="/assets/img/close-tea-43-1000.webp" width="1000" height="750" loading="lazy" alt="Рулет со сливками и чай в армуду"></button>
+        <button class="frame g6" data-lb><img src="/assets/img/hummus-plate.webp" width="1080" height="1920" loading="lazy" alt="Горячее блюдо на тарелке"></button>
+        <button class="frame g7" data-lb><img src="/assets/img/dinner-table.webp" width="1080" height="1690" loading="lazy" alt="Паста и роллы на ужин"></button>
+        <p class="hall__caption lead muted">Для свиданий — кресла у окна, для компаний — диваны и большие столы. Банкетные блюда и бронь зала обсудим в WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT + BOOKING -->
+  <section class="sec cream sheet-sec" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <p class="eyebrow">Контакты и бронь</p>
+      <div class="visit__grid">
+        <div>
+          <h2 class="sr-only" id="visit-h">Как нас найти</h2>
+          <p class="addr" data-split><a href="https://2gis.kz/kyzylorda/firm/70000001091772694" target="_blank" rel="noopener">Толе би, 47А</a></p>
+          <div class="info">
+            <div><h3>Где</h3><p>Кызылорда, рядом с БЦ «Бастау»</p></div>
+            <div><h3>Когда</h3><p>Каждый день 08:00–00:00<br>Завтраки до 16:00</p></div>
+            <div><h3>Телефон и WhatsApp</h3><p><a href="tel:+77070504747">+7 707 050 47 47</a></p></div>
+            <div><h3>Оплата</h3><p>Картой, наличными, по QR</p></div>
+          </div>
+          <a class="btn btn--ghost" href="https://2gis.kz/kyzylorda/directions/points/%7C65.503172%2C44.835265%3B70000001091772694" target="_blank" rel="noopener">Маршрут в 2ГИС <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+        <div class="book" id="book">
+          <h3 class="display h-md">Забронировать столик</h3>
+          <p>Заявка откроется в WhatsApp, администратор подтвердит бронь там же.</p>
+          <form class="form" id="book-form" action="https://wa.me/77070504747" method="get" target="_blank" novalidate>
+            <input type="hidden" name="text">
+            <div class="field"><label for="f-name">Имя</label><input id="f-name" autocomplete="name" required aria-describedby="e-name"><p class="field__err" id="e-name" hidden>Напишите имя, на которое бронь.</p></div>
+            <div class="field"><label for="f-guests">Гостей</label><input id="f-guests" inputmode="numeric" pattern="[0-9]{1,2}" required aria-describedby="e-guests"><p class="field__err" id="e-guests" hidden>Напишите число гостей цифрами, например 4.</p></div>
+            <div class="field"><label for="f-date">Дата</label><input id="f-date" required aria-describedby="e-date"><p class="field__err" id="e-date" hidden>Напишите день, например 12 декабря.</p></div>
+            <div class="field"><label for="f-time">Время</label><input id="f-time" required aria-describedby="e-time"><p class="field__err" id="e-time" hidden>Напишите время с 08:00 до 23:00.</p></div>
+            <button class="btn" type="submit">Отправить заявку в WhatsApp <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="form__status" id="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+      <div class="map" id="map"><span class="map__ph">Карта 2ГИС загрузится, когда вы до неё долистаете</span></div>
+    </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__brand">
-      <span class="logo__mark">GRAS</span>
-      <p>Gras-қа қош келдіңіз! Добро пожаловать в GRAS.</p>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <p class="display h-sm" style="color:var(--cream);margin-bottom:12px">Кафе-ресторан на Толе би, 47А</p>
+        <p>Каждый день 08:00–00:00 · завтраки до 16:00</p>
+      </div>
+      <div>
+        <h3>Разделы</h3>
+        <ul><li><a class="link" href="/menu.html">Меню кухни</a></li><li><a class="link" href="/menu.html#bar">Меню бара</a></li><li><a class="link" href="#visit">Бронь столика</a></li></ul>
+      </div>
+      <div>
+        <h3>Связаться</h3>
+        <ul><li><a class="link" href="tel:+77070504747">+7 707 050 47 47</a></li><li><a class="link" href="https://2gis.kz/kyzylorda/firm/70000001091772694" target="_blank" rel="noopener">GRAS в 2ГИС</a></li></ul>
+      </div>
     </div>
-    <nav class="footer__nav" aria-label="Нижняя навигация">
-      <a href="#menu">Меню</a><a href="#breakfast">Завтраки</a><a href="#services">Услуги</a><a href="#booking">Бронь</a><a href="#contacts">Контакты</a>
-    </nav>
-    <div class="footer__social">
-      <a href="https://www.instagram.com/gras.cafeteria/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".8"/></svg></a>
-      <a href="https://wa.me/77070504747" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a>
-      <a href="https://2gis.kz/kyzylorda/firm/70000001091772694" target="_blank" rel="noopener" aria-label="2ГИС"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
+    <p class="foot__word" aria-hidden="true"><span>G</span><span>R</span><span>A</span><span>S</span></p>
+    <div class="foot__legal">
+      <span>© 2026 GRAS · est. 2024 · Кызылорда</span>
+      <div class="socials">
+        <a href="https://www.instagram.com/gras.cafeteria/" target="_blank" rel="noopener" aria-label="Instagram GRAS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://wa.me/77070504747" target="_blank" rel="noopener" aria-label="WhatsApp GRAS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2 3.8 4.5 4.5l1-1 1.5.7-.5 1.3c-3 0-6.5-3.2-6.5-6.5l1.3-.5.7 1.5z"/></svg></a>
+      </div>
     </div>
-  </div>
-  <div class="container footer__bottom">
-    <span>© <span id="year">2026</span> GRAS coffee · Толе би, 47А</span>
-    <a href="#top" class="to-top" aria-label="Наверх">Наверх ↑</a>
   </div>
 </footer>
 
-<!-- Плавающая кнопка WhatsApp -->
-<a href="https://wa.me/77070504747" target="_blank" rel="noopener" class="fab" aria-label="Написать в WhatsApp" data-ripple>
-  <svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2 3.8 4.5 4.5l1-1 1.5.7-.5 1.3c-3 0-6.5-3.2-6.5-6.5l1.3-.5.7 1.5z"/></svg>
-</a>
-
-<!-- Модальное окно услуг -->
-<div class="modal" id="modal" aria-hidden="true">
-  <div class="modal__backdrop" data-close></div>
-  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal__close" data-close aria-label="Закрыть">×</button>
-    <div class="modal__img"><img id="modalImg" src="" alt=""></div>
-    <div class="modal__body">
-      <p class="eyebrow" id="modalEyebrow"></p>
-      <h3 id="modalTitle"></h3>
-      <p id="modalText"></p>
-      <ul id="modalList"></ul>
-      <a href="#" class="btn btn--dark" id="modalCta" target="_blank" rel="noopener" data-ripple></a>
-    </div>
-  </div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Фото" aria-hidden="true">
+  <button class="lb-close" aria-label="Закрыть">×</button>
+  <button class="lb-prev" aria-label="Предыдущее фото">‹</button>
+  <button class="lb-next" aria-label="Следующее фото">›</button>
 </div>
 
-<!-- Лайтбокс -->
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox__close" data-lb-close aria-label="Закрыть">×</button>
-  <button class="lightbox__nav lightbox__nav--prev" data-lb-prev aria-label="Предыдущее фото">‹</button>
-  <figure class="lightbox__figure"><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
-  <button class="lightbox__nav lightbox__nav--next" data-lb-next aria-label="Следующее фото">›</button>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="/script.js?v=1" defer></script>
+<script src="/vendor/gsap.min.js" defer></script>
+<script src="/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/vendor/SplitText.min.js" defer></script>
+<script src="/vendor/lenis.min.js" defer></script>
+<script src="/js/menu-data.js?v=2" defer></script>
+<script src="/js/main.js?v=2" defer></script>
 </body>
 </html>
