@@ -273,7 +273,7 @@
       gsap.from(s.lines, { yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
     });
     // eyebrows and leads fade up
-    $$('.eyebrow, .sec__head .lead, .story__side > *, .info > div, .kmenu__more, .hall__caption').forEach((el) => {
+    $$('.sec__head .lead, .story__side > *, .info > div, .kmenu__more, .hall__caption').forEach((el) => {
       gsap.from(el, { y: 28, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
     });
 
