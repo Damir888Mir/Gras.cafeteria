@@ -316,7 +316,7 @@
     });
 
     // footer word: letters rise one by one
-    if ($('.foot__word')) gsap.from('.foot__word span', { yPercent: 100, opacity: 0, duration: 1.3, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.foot__word', start: 'top 95%', once: true } });
+    if ($('.foot__word')) gsap.from('.foot__word path', { yPercent: 40, opacity: 0, duration: 1.3, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.foot__word', start: 'top 95%', once: true } });
 
     // nav: the current section
     const navLinks = $$('.nav__links a');
