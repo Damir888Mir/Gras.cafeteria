@@ -258,6 +258,7 @@
       }
       tl.from('[data-hero="arch"]', { clipPath: 'inset(100% 0 0 0 round 999px 999px 28px 28px)', duration: 1.6, ease: 'expo.inOut' }, 0)
         .from('[data-hero="arch"] img', { scale: 1.35, duration: 2.2 }, 0)
+        .from('[data-hero="badge"]', { scale: 0, rotate: -30, duration: 1.2, ease: 'back.out(1.4)' }, .9)
         .from('[data-hero="fade"]', { y: 30, opacity: 0, duration: 1.1, stagger: .1 }, .5)
         .from('.hero__note', { y: -12, opacity: 0, duration: .8 }, 1.2)
         .from('#nav', { y: -30, opacity: 0, duration: 1 }, .3);
