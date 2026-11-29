@@ -109,7 +109,7 @@
   }
 
   /* ---------- home: kitchen menu with categories ---------- */
-  const CAT_PICS = { breakfast: 'turkish-breakfast-2', toasts: 'tea-window-43-700', salads: 'salad', soups: 'tomyam', pasta: 'dinner-table', sushi: 'rolls-salmon-700', mains: 'meatballs', grill: 'steak' };
+  const CAT_PICS = { sushi: 'rolls-salmon-700' }; // other sections show a photo slot until the photographs arrive
   const HOME_CATS = ['breakfast', 'mains', 'soups', 'salads', 'snacks', 'pasta', 'bread', 'sushi', 'grill', 'sweet'];
   const cats = $('#cats');
   if (cats) {
@@ -133,7 +133,7 @@
       const total = countItems(c), shown = Math.min(total, LIMIT);
       count.textContent = total > shown ? `Ещё ${total - shown} в полном меню. Цены в тенге, обслуживание 15%.` : 'Цены в тенге, обслуживание 15%.';
       const key = CAT_PICS[id];
-      pic.innerHTML = key ? `<img src="${img(key)}" alt="">` : `<span class="mono">${esc(c.title[0])}</span>`;
+      pic.innerHTML = key ? `<img src="${img(key)}" alt="">` : `<span class="ph ph--fill ph--dark"><span class="ph__in"><span class="ph__t">место для фото</span><span class="ph__s">${esc(c.title)}</span></span></span>`;
       if (animate && motion) {
         gsap.fromTo($$('.row, .rows__group', rows), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .035, ease: 'power3.out' });
         gsap.fromTo(pic.firstElementChild, { scale: 1.15, opacity: 0 }, { scale: 1, opacity: 1, duration: .9, ease: 'power3.out' });
@@ -258,7 +258,6 @@
       }
       tl.from('[data-hero="arch"]', { clipPath: 'inset(100% 0 0 0 round 999px 999px 28px 28px)', duration: 1.6, ease: 'expo.inOut' }, 0)
         .from('[data-hero="arch"] img', { scale: 1.35, duration: 2.2 }, 0)
-        .from('[data-hero="coin"]', { scale: 0, rotate: -40, duration: 1.2, ease: 'back.out(1.4)' }, .9)
         .from('[data-hero="fade"]', { y: 30, opacity: 0, duration: 1.1, stagger: .1 }, .5)
         .from('.hero__note', { y: -12, opacity: 0, duration: .8 }, 1.2)
         .from('#nav', { y: -30, opacity: 0, duration: 1 }, .3);
@@ -301,7 +300,9 @@
 
     // menu rows rise in
     $$('#kmenu-rows, #bar-cols, #full-menu .msec').forEach((list) => {
-      gsap.from($$('.row, .rows__group, h3, .msec__head', list), { y: 26, opacity: 0, duration: .8, stagger: .03, ease: 'power3.out', scrollTrigger: { trigger: list, start: 'top 85%', once: true } });
+      const items = $$('.row, .rows__group, h3, .msec__head', list);
+      if (!items.length) return;
+      gsap.from(items, { y: 26, opacity: 0, duration: .8, stagger: .03, ease: 'power3.out', scrollTrigger: { trigger: list, start: 'top 85%', once: true } });
     });
 
     // the day: horizontal ride on wide screens
@@ -315,7 +316,7 @@
     });
 
     // footer word: letters rise one by one
-    gsap.from('.foot__word span', { yPercent: 100, opacity: 0, duration: 1.3, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.foot__word', start: 'top 95%', once: true } });
+    if ($('.foot__word')) gsap.from('.foot__word span', { yPercent: 100, opacity: 0, duration: 1.3, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.foot__word', start: 'top 95%', once: true } });
 
     // nav: the current section
     const navLinks = $$('.nav__links a');
