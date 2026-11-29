@@ -192,7 +192,11 @@
     }), { rootMargin: '-40% 0px -55% 0px' });
     $$('.msec').forEach((s) => io.observe(s));
     $$('[data-switch]').forEach((a) => a.addEventListener('click', () => $$('[data-switch]').forEach((x) => x.classList.toggle('is-on', x === a))));
-    if (location.hash) requestAnimationFrame(() => goTo(document.getElementById(location.hash.slice(1))));
+    if (location.hash) {
+      const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      // the sections are drawn by this script, after the browser tried the anchor: go there once fonts and layout settle
+      if (t) (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(() => { if (lenis) lenis.scrollTo(t, { offset: -navH() - 56, immediate: true }); else window.scrollTo(0, t.getBoundingClientRect().top + scrollY - navH() - 56); }, 120));
+    }
   }
 
   /* ---------- lightbox ---------- */
