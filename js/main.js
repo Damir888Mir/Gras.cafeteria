@@ -283,6 +283,16 @@
         const icon = L.divIcon({ className: 'mpin-wrap', html: '<div class="mpin"><span>G</span></div>', iconSize: [52, 60], iconAnchor: [26, 60], popupAnchor: [0, -58] });
         L.marker([LAT, LON], { icon, title: 'GRAS' }).addTo(m)
           .bindPopup('<b>GRAS</b><br>Толе би, 47А, рядом с БЦ «Бастау»<br>Каждый день 08:00–00:00<br><a href="https://2gis.kz/kyzylorda/directions/points/%7C65.503172%2C44.835265%3B70000001091772694" target="_blank" rel="noopener">Построить маршрут →</a>');
+        const FIRM = 'https://2gis.kz/kyzylorda/firm/70000001091772694';
+        const ROUTE = 'https://2gis.kz/kyzylorda/directions/points/%7C65.503172%2C44.835265%3B70000001091772694';
+        // a tap on the map (not a drag) opens GRAS in 2GIS: on a phone the 2GIS app picks the link up
+        const open2gis = () => { if (touch) location.href = FIRM; else window.open(FIRM, '_blank', 'noopener'); };
+        m.on('click', open2gis);
+        const bar = document.createElement('div');
+        bar.className = 'map__btns';
+        bar.innerHTML = '<a class="map__btn" href="' + FIRM + '" target="_blank" rel="noopener">Открыть в 2ГИС</a><a class="map__btn map__btn--dark" href="' + ROUTE + '" target="_blank" rel="noopener">Маршрут</a>';
+        L.DomEvent.disableClickPropagation(bar);
+        map.append(bar);
         map.classList.add('is-live');
       }).catch(() => {
         // offline or blocked: the still map with a link
@@ -292,7 +302,8 @@
   }
 
   /* ---------- motion ---------- */
-  if (!motion) return;
+  const pre = $('#pre');
+  if (!motion) { pre?.remove(); return; }
   gsap.registerPlugin(ScrollTrigger);
   if (window.SplitText) gsap.registerPlugin(SplitText);
   const mm = gsap.matchMedia();
@@ -300,8 +311,21 @@
   const start = () => {
     // hero entrance
     const heroH = $('[data-split="hero"]');
+    let at = 0;
+    if (pre) {
+      // the intro: letters of GRAS rise one by one, a thin line draws, the caption comes, then the curtain lifts
+      pre.style.animation = 'none';
+      lenis?.stop();
+      const it = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => { pre.remove(); lenis?.start(); } });
+      it.from('.pre .wm path', { yPercent: 70, opacity: 0, duration: 1.1, stagger: .09 }, .1)
+        .from('.pre__line', { scaleX: 0, duration: 1, ease: 'expo.inOut' }, .45)
+        .from('.pre__sub', { y: 14, opacity: 0, duration: .9 }, .7)
+        .to('.pre__in', { y: -30, opacity: 0, duration: .6, ease: 'power2.in' }, 1.75)
+        .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, 1.95);
+      at = 2.35;
+    }
     if (heroH) {
-      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: at });
       if (window.SplitText) {
         const s = SplitText.create(heroH, { type: 'lines', mask: 'lines', linesClass: 'line' });
         tl.from(s.lines, { yPercent: 110, duration: 1.4, stagger: .12 }, .15);
@@ -311,7 +335,7 @@
         .from('[data-hero="badge"]', { scale: 0, rotate: -30, duration: 1.2, ease: 'back.out(1.4)' }, .9)
         .from('[data-hero="fade"]', { y: 30, opacity: 0, duration: 1.1, stagger: .1 }, .5)
         .from('.hero__note', { y: -12, opacity: 0, duration: .8 }, 1.2)
-        .from('#nav', { y: -30, opacity: 0, duration: 1 }, .3);
+        .from('#nav .nav__in', { y: -24, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, .3);
       // the hero settles back as the next sheet slides over it
       mm.add('(min-width: 961px)', () => { gsap.to('.hero__grid', { yPercent: 12, scale: .96, opacity: .35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } }); });
     }

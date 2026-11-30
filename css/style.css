@@ -664,11 +664,37 @@ a.frame:hover img, button.frame:hover img { transform: scale(1.04); }
 @media (max-width: 720px) {
   .hero { padding: calc(var(--top) + 10px) 0 40px; }
   .hero__grid { gap: 16px; }
-  .arch { aspect-ratio: auto; height: clamp(170px, 30svh, 270px); }
+  .arch { aspect-ratio: auto; height: clamp(160px, 27svh, 260px); }
   .hero__hello { margin-bottom: 6px; }
   .hero h1 { margin-bottom: 10px; }
   .hero .lead { line-height: 1.5; }
   .hero__actions { margin-top: 16px; gap: 0; }
   .hero__actions .btn--ghost { min-height: 40px; }
   .hero__facts { margin-top: 12px; padding-top: 12px; }
+}
+
+/* intro curtain with the GRAS wordmark (hides itself even if scripts fail) */
+.pre { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--cream); clip-path: inset(0 0 0 0); animation: preHide .6s ease 4.5s forwards; }
+html:not(.js) .pre { display: none; }
+@keyframes preHide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.pre__in { display: grid; justify-items: center; gap: 18px; color: var(--espresso); }
+.pre .wm--pre { height: clamp(44px, 9vw, 72px); width: auto; overflow: visible; }
+.pre__line { width: 120px; height: 1px; background: var(--red); transform-origin: 50% 50%; }
+.pre__sub { margin: 0; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+
+/* map: a tap opens 2GIS, two buttons on top */
+.map.is-live { cursor: pointer; }
+.map__btns { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; z-index: 500; display: flex; gap: 8px; }
+.map .map__btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .5); }
+.map .map__btn--dark { background: var(--espresso); color: var(--paper); }
+.map .leaflet-bottom.leaflet-right { z-index: 400; }
+
+/* phone header: the name and the menu button sit lower and larger, clear of the status bar */
+@media (max-width: 720px) {
+  :root { --nav-h: 74px; }
+  .nav__in { padding-top: 10px; }
+  .wm { height: 24px; }
+  .burger { width: 48px; height: 48px; }
+  .burger span:first-child { top: 19px; } .burger span:last-child { top: 28px; }
+  .burger[aria-expanded="true"] span { top: 23.5px; }
 }
