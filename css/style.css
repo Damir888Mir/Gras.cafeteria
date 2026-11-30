@@ -1,4 +1,4 @@
-/* GRAS — кафе-ресторан, Кызылорда
+/* GRAS — кофейня, Кызылорда
    Палитра из фирменных цветов: сливочный круг логотипа, эспрессо букв, красный стаканов,
    оливковый зелени над входом. Шрифты: Prata (заголовки), Onest (текст). */
 
@@ -698,3 +698,6 @@ html:not(.js) .pre { display: none; }
   .burger span:first-child { top: 19px; } .burger span:last-child { top: 28px; }
   .burger[aria-expanded="true"] span { top: 23.5px; }
 }
+
+/* the heading reads in two lines: «Кофейня» / «на Толе би» */
+.hero h1 .accent { display: block; }
