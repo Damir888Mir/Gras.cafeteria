@@ -264,16 +264,30 @@
     });
   }
 
-  /* ---------- 2GIS map, loaded when reached ---------- */
+  /* ---------- 2GIS map (Leaflet + 2GIS tiles): drag and zoom on any screen, loaded when reached ---------- */
   const map = $('#map');
   if (map) {
-    const src = 'https://widgets.2gis.com/widget?type=firmsonmap&options=' + encodeURIComponent(JSON.stringify({ pos: { lat: 44.835265, lon: 65.503172, zoom: 16 }, opt: { city: 'kyzylorda' }, org: '70000001091772694' }));
-    if (matchMedia('(hover: none), (pointer: coarse)').matches) {
-      // on a phone or tablet the live 2GIS widget sits under a dark cover until tapped: show the still map instead
-      map.innerHTML = '<a class="map__static" href="https://2gis.kz/kyzylorda/firm/70000001091772694" target="_blank" rel="noopener" aria-label="Открыть GRAS на карте 2ГИС"><img src="/assets/img/map-2gis.png" width="900" height="760" loading="lazy" alt="Карта 2ГИС: GRAS на улице Толе би, 47А, рядом с БЦ «Бастау»"><span class="map__open">Открыть в 2ГИС <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>';
-    } else new IntersectionObserver((es, o) => {
+    const LAT = 44.835265, LON = 65.503172;
+    const load = (tag, attrs) => new Promise((ok, no) => { const el = document.createElement(tag); Object.assign(el, attrs); el.onload = ok; el.onerror = no; document.head.append(el); });
+    new IntersectionObserver((es, o) => {
       if (!es[0].isIntersecting) return; o.disconnect();
-      const f = document.createElement('iframe'); f.src = src; f.title = 'GRAS на карте 2ГИС — Толе би, 47А'; f.loading = 'lazy'; map.append(f);
+      Promise.all([load('link', { rel: 'stylesheet', href: '/vendor/leaflet.css' }), load('script', { src: '/vendor/leaflet.js' })]).then(() => {
+        const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
+        const m = L.map(map, { center: [LAT, LON], zoom: 17, scrollWheelZoom: false, zoomControl: true, tap: false });
+        L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1', {
+          subdomains: '0123', maxZoom: 18,
+          attribution: '&copy; <a href="https://2gis.kz/kyzylorda" target="_blank" rel="noopener">2ГИС</a>'
+        }).addTo(m);
+        // the mouse wheel zooms only after a click on the map, so the page keeps scrolling past it
+        if (!touch) { m.on('click focus', () => m.scrollWheelZoom.enable()); map.addEventListener('mouseleave', () => m.scrollWheelZoom.disable()); }
+        const icon = L.divIcon({ className: 'mpin-wrap', html: '<div class="mpin"><span>G</span></div>', iconSize: [52, 60], iconAnchor: [26, 60], popupAnchor: [0, -58] });
+        L.marker([LAT, LON], { icon, title: 'GRAS' }).addTo(m)
+          .bindPopup('<b>GRAS</b><br>Толе би, 47А, рядом с БЦ «Бастау»<br>Каждый день 08:00–00:00<br><a href="https://2gis.kz/kyzylorda/directions/points/%7C65.503172%2C44.835265%3B70000001091772694" target="_blank" rel="noopener">Построить маршрут →</a>');
+        map.classList.add('is-live');
+      }).catch(() => {
+        // offline or blocked: the still map with a link
+        map.innerHTML = '<a class="map__static" href="https://2gis.kz/kyzylorda/firm/70000001091772694" target="_blank" rel="noopener"><img src="/assets/img/map-2gis.png" width="900" height="760" alt="Карта 2ГИС: GRAS на улице Толе би, 47А"></a>';
+      });
     }, { rootMargin: '600px' }).observe(map);
   }
 
