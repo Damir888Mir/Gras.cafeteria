@@ -116,7 +116,7 @@
     const list = HOME_CATS.map((id) => MENU.kitchen.find((c) => c.id === id)).filter(Boolean);
     cats.innerHTML = list.map((c, i) => `<li><button class="cat" role="tab" id="tab-${c.id}" aria-selected="${i === 0}" data-cat="${c.id}">${esc(c.title)}</button></li>`).join('');
     const rows = $('#kmenu-rows'), title = $('#kmenu-title'), note = $('#kmenu-note'), pic = $('#kmenu-pic'), count = $('#kmenu-count');
-    const LIMIT = 9;
+    const LIMIT = matchMedia('(max-width: 720px)').matches ? 6 : 9; // a phone shows a shorter preview
     const render = (id, animate) => {
       const c = list.find((x) => x.id === id);
       title.textContent = c.title;
@@ -164,7 +164,31 @@
     const cols = [pick('coffee', 7), pick('cold', 6), pick('matcha', 6), { title: 'Горячий чай', items: teaPick }];
     const KZ = ['Тары чай', 'Иримшик чай'];
     barCols.innerHTML = cols.map((c) => `
-      <div class="bar__col"><h3 class="display h-sm">${esc(c.title)}</h3><ul class="rows">${c.items.map((it) => rowHTML(it).replace(`${esc(it[0])}</span>`, `${esc(it[0])}${KZ.includes(it[0]) ? '<span class="tag">казахский</span>' : ''}</span>`)).join('')}</ul></div>`).join('');
+      <div class="bar__col${c === cols[0] ? ' is-on' : ''}" id="barcol-${cols.indexOf(c)}" role="tabpanel"><h3 class="display h-sm">${esc(c.title)}</h3><ul class="rows">${c.items.map((it) => rowHTML(it).replace(`${esc(it[0])}</span>`, `${esc(it[0])}${KZ.includes(it[0]) ? '<span class="tag">казахский</span>' : ''}</span>`)).join('')}</ul></div>`).join('');
+    // on a phone the four lists become tabs: one list at a time (CSS hides the tabs on wider screens)
+    const barTabs = $('#bar-tabs');
+    if (barTabs) {
+      barTabs.innerHTML = cols.map((c, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="barcol-${i}">${esc(c.title)}</button>`).join('');
+      barTabs.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        $$('button', barTabs).forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+        $$('.bar__col', barCols).forEach((col) => col.classList.toggle('is-on', col.id === b.getAttribute('aria-controls')));
+        if (motion) gsap.fromTo($$('.bar__col.is-on .row', barCols), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .03, ease: 'power2.out' });
+      });
+    }
+  }
+
+  /* ---------- phone: the bottom bar with booking and a call, after the first screen ---------- */
+  const mbar = $('#mbar');
+  if (mbar) {
+    const first = $('.hero') || $('.mhero');
+    const stops = [$('#book'), $('.foot')].filter(Boolean);
+    let pastFirst = false, nearEnd = false;
+    const sync = () => mbar.classList.toggle('is-on', pastFirst && !nearEnd);
+    if (first) new IntersectionObserver(([e]) => { pastFirst = !e.isIntersecting; sync(); }, { rootMargin: '-40% 0px 0px 0px' }).observe(first);
+    const vis = new Set();
+    const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); nearEnd = vis.size > 0; sync(); });
+    stops.forEach((s) => io.observe(s));
   }
 
   /* ---------- menu page: the full menu ---------- */
@@ -284,19 +308,29 @@
       gsap.to(s.words, { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: quote, start: 'top 75%', end: 'bottom 40%', scrub: true } });
     }
 
-    // parallax on photographs
-    $$('[data-speed]').forEach((el) => {
-      gsap.to(el, { yPercent: -parseFloat(el.dataset.speed), ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
-    $$('[data-speed-inner]').forEach((el) => {
-      gsap.fromTo(el, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    // parallax on photographs: wide screens only (on a phone it fights the thumb and the even grid)
+    mm.add('(min-width: 721px)', () => {
+      $$('[data-speed]').forEach((el) => {
+        gsap.to(el, { yPercent: -parseFloat(el.dataset.speed), ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+      $$('[data-speed-inner]').forEach((el) => {
+        gsap.fromTo(el, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
     });
 
-    // photographs uncover as they arrive
-    $$('.strip .frame, .hall__grid .frame, .stop .frame, .bar__media .frame, .kmenu__pic').forEach((el) => {
-      const im = el.querySelector('img');
-      gsap.from(el, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
-      if (im && !el.matches('.bar__media .frame')) gsap.from(im, { scale: 1.3, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+    // photographs arrive: an uncovering wipe on wide screens, a short soft rise on a phone
+    const frames = '.strip .frame, .hall__grid .frame, .stop .frame, .bar__media .frame, .kmenu__pic';
+    mm.add('(min-width: 721px)', () => {
+      $$(frames).forEach((el) => {
+        const im = el.querySelector('img');
+        gsap.from(el, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+        if (im && !el.matches('.bar__media .frame')) gsap.from(im, { scale: 1.3, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+      });
+    });
+    mm.add('(max-width: 720px)', () => {
+      $$(frames).forEach((el) => {
+        gsap.from(el, { y: 24, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 94%', once: true } });
+      });
     });
 
     // menu rows rise in

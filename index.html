@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=Prata&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/img/entrance.webp">
 <link rel="stylesheet" href="/vendor/lenis.css">
-<link rel="stylesheet" href="/css/style.css?v=7">
+<link rel="stylesheet" href="/css/style.css?v=8">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -60,9 +60,9 @@
   <section class="hero" id="top" aria-labelledby="hero-h">
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <p class="hero__hello" data-hero="fade"><b>Gras-қа қош келдіңіз!</b> &nbsp;Добро пожаловать в GRAS.</p>
+        <p class="hero__hello" data-hero="fade"><b>Gras-қа қош келдіңіз!</b><span class="hide-sm"> &nbsp;Добро пожаловать в GRAS.</span></p>
         <h1 class="display h-xl" id="hero-h" data-split="hero">Кафе‑ресторан <span class="accent">на Толе&nbsp;би</span></h1>
-        <p class="lead" data-hero="fade">Завтраки до 16:00, супы, паста, суши и гриль, кофе и турецкий чай. Каждый день с утра до полуночи в Кызылорде.</p>
+        <p class="lead" data-hero="fade">Завтраки до 16:00, супы, паста, суши и гриль, кофе и турецкий чай.<span class="hide-sm"> Каждый день с утра до полуночи в Кызылорде.</span></p>
         <div class="hero__actions" data-hero="fade">
           <a class="btn" href="#visit" data-book>Забронировать столик <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--ghost" href="/menu.html">Смотреть меню</a>
@@ -111,7 +111,7 @@
         <div>
           <h2 class="display h-lg" id="menu-h" data-split>Меню на весь день</h2>
         </div>
-        <p class="lead muted">От яйца-пятиминутки до рибая и куырдака из конины. Наведите на блюдо с точкой, чтобы увидеть его фото.</p>
+        <p class="lead muted">От яйца-пятиминутки до рибая и куырдака из конины.<span class="hover-only"> Наведите на блюдо с точкой, чтобы увидеть его фото.</span></p>
       </div>
       <ul class="cats" role="tablist" aria-label="Разделы кухни" id="cats"></ul>
       <div class="kmenu">
@@ -147,7 +147,10 @@
           <div class="frame"><img src="/assets/img/tea-pie.webp" width="1200" height="1600" loading="lazy" alt="Чай в армуду и рулет со сливками на столике GRAS" data-speed-inner></div>
           <p class="bar__tea">«Тағы бір кесе шай ішеміз бе?»<small>Тары чай, иримшик чай и турецкий чай на компанию — до двух литров.</small></p>
         </div>
-        <div class="bar__cols" id="bar-cols"></div>
+        <div>
+          <div class="tabs-sm" id="bar-tabs" role="tablist" aria-label="Напитки"></div>
+          <div class="bar__cols" id="bar-cols"></div>
+        </div>
       </div>
       <p style="margin:56px 0 0"><a class="link" href="/menu.html#bar">Всё меню бара: раф, лимонады, смузи, фреши <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
@@ -222,7 +225,7 @@
             <div class="field"><label for="f-guests">Гостей</label><input id="f-guests" inputmode="numeric" pattern="[0-9]{1,2}" required aria-describedby="e-guests"><p class="field__err" id="e-guests" hidden>Напишите число гостей цифрами, например 4.</p></div>
             <div class="field"><label for="f-date">Дата</label><input id="f-date" required aria-describedby="e-date"><p class="field__err" id="e-date" hidden>Напишите день, например 12 декабря.</p></div>
             <div class="field"><label for="f-time">Время</label><input id="f-time" required aria-describedby="e-time"><p class="field__err" id="e-time" hidden>Напишите время с 08:00 до 23:00.</p></div>
-            <button class="btn" type="submit">Отправить заявку в WhatsApp <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button class="btn" type="submit"><span>Отправить <span class="hide-sm">заявку </span>в WhatsApp</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <p class="form__status" id="form-status" role="status"></p>
           </form>
         </div>
@@ -259,6 +262,10 @@
   </div>
 </footer>
 
+<nav class="mbar" id="mbar" aria-label="Быстрые действия">
+  <a class="btn mbar__book" href="#book">Забронировать столик</a>
+  <a class="mbar__call" href="tel:+77070504747" aria-label="Позвонить в GRAS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+</nav>
 <div class="peek" id="peek" aria-hidden="true"></div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Фото" aria-hidden="true">
   <button class="lb-close" aria-label="Закрыть">×</button>
@@ -271,6 +278,6 @@
 <script src="/vendor/SplitText.min.js" defer></script>
 <script src="/vendor/lenis.min.js" defer></script>
 <script src="/js/menu-data.js?v=3" defer></script>
-<script src="/js/main.js?v=7" defer></script>
+<script src="/js/main.js?v=8" defer></script>
 </body>
 </html>
