@@ -155,6 +155,15 @@
     render(list[0].id, false);
   }
 
+  /* ---------- home, phone: a few favourites instead of the categories ---------- */
+  const kfeat = $('#kfeat-rows');
+  if (kfeat) {
+    const all = MENU.kitchen.flatMap((c) => c.groups.flatMap((g) => g.items));
+    const picks = ['Турецкий завтрак', 'Шакшука с суджуком', 'Том-ям с морепродуктами', 'Филадельфия', 'Альфредо', 'Рибай']
+      .map((n) => all.find((i) => i[0] === n)).filter(Boolean);
+    kfeat.innerHTML = picks.map(rowHTML).join('');
+  }
+
   /* ---------- home: bar columns ---------- */
   const barCols = $('#bar-cols');
   if (barCols) {

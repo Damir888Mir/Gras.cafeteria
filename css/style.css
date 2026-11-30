@@ -605,3 +605,26 @@ a.frame:hover img, button.frame:hover img { transform: scale(1.04); }
   .info { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .info p { white-space: normal; }
 }
+
+/* phone: the kitchen shows six favourites and a link to the full menu */
+.kfeat { display: none; }
+@media (max-width: 720px) {
+  .kfeat { display: block; }
+  .kfeat .rows { margin-bottom: 28px; }
+  .kfeat__btn { width: 100%; }
+  .kfeat__note { margin: 14px 0 0; font-size: 14px; color: rgba(243, 236, 225, .66); text-align: center; }
+  #menu .cats, #menu .kmenu { display: none; }
+  #menu .sec__head { margin-bottom: 20px; }
+
+  /* the first screen shows the name: the entrance with its sign and the badge come first */
+  .hero { padding-top: calc(var(--nav-h) + 16px); }
+  .hero__grid { gap: 24px; }
+  .hero__media { order: -1; }
+  .arch { aspect-ratio: 16 / 11; border-radius: 160px 160px var(--radius) var(--radius); }
+  .arch img { object-position: 50% 72% !important; }
+  .badge { width: 76px; right: 12px; bottom: 12px; left: auto; }
+  .hero__hello { margin-bottom: 10px; }
+  .hero h1 { margin-bottom: 14px; }
+  .hero__actions { margin-top: 22px; }
+  .hero__facts { margin-top: 20px; padding-top: 14px; }
+}
