@@ -268,7 +268,10 @@
   const map = $('#map');
   if (map) {
     const src = 'https://widgets.2gis.com/widget?type=firmsonmap&options=' + encodeURIComponent(JSON.stringify({ pos: { lat: 44.835265, lon: 65.503172, zoom: 16 }, opt: { city: 'kyzylorda' }, org: '70000001091772694' }));
-    new IntersectionObserver((es, o) => {
+    if (matchMedia('(hover: none), (pointer: coarse)').matches) {
+      // on a phone or tablet the live 2GIS widget sits under a dark cover until tapped: show the still map instead
+      map.innerHTML = '<a class="map__static" href="https://2gis.kz/kyzylorda/firm/70000001091772694" target="_blank" rel="noopener" aria-label="Открыть GRAS на карте 2ГИС"><img src="/assets/img/map-2gis.png" width="900" height="760" loading="lazy" alt="Карта 2ГИС: GRAS на улице Толе би, 47А, рядом с БЦ «Бастау»"><span class="map__open">Открыть в 2ГИС <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>';
+    } else new IntersectionObserver((es, o) => {
       if (!es[0].isIntersecting) return; o.disconnect();
       const f = document.createElement('iframe'); f.src = src; f.title = 'GRAS на карте 2ГИС — Толе би, 47А'; f.loading = 'lazy'; map.append(f);
     }, { rootMargin: '600px' }).observe(map);
